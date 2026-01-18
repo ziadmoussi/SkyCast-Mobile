@@ -1,21 +1,16 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ApiKeys {
-
-  static const String openWeatherMapKey = '1be2f2eeb1ef7fcaae23d0df9a305de3';
-  
-
-  static const String googleMapsKey = 'VOTRE_CLE_GOOGLE_MAPS_ICI';
-  
+  static String get openWeatherMapKey => dotenv.get('OPENWEATHER_API_KEY', fallback: '');
+  static String get googleMapsKey => dotenv.get('GOOGLE_MAPS_API_KEY', fallback: '');
 
   static bool get isWeatherKeyConfigured {
-    return openWeatherMapKey != 'VOTRE_CLE_OPENWEATHERMAP_ICI' && openWeatherMapKey.isNotEmpty;
+    return openWeatherMapKey.isNotEmpty && openWeatherMapKey != 'VOTRE_CLE_OPENWEATHERMAP_ICI';
   }
-
 
   static bool get isGoogleMapsKeyConfigured {
-    return googleMapsKey != 'VOTRE_CLE_GOOGLE_MAPS_ICI' && googleMapsKey.isNotEmpty;
+    return googleMapsKey.isNotEmpty && googleMapsKey != 'VOTRE_CLE_GOOGLE_MAPS_ICI';
   }
-
 
   static bool get areKeysConfigured => isWeatherKeyConfigured && isGoogleMapsKeyConfigured;
 }
